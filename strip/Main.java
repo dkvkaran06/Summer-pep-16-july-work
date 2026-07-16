@@ -58,7 +58,7 @@ class PaypalPayment implements Payment, Refundable, PartialCapture, Idempotent {
     }
 }
 
-class InHouseCredit implements Payment, Refundable, PartialCapture, Idempotent {
+class InHouseCredit implements Payment, Refundable, PartialCapture {
 
     @Override
     public void pay(int amount) {
@@ -163,11 +163,6 @@ class Main {
         RefundService refundService = new RefundService();
         refundService.refund((Refundable) paypal, 200);
 
-        CaptureService captureService = new CaptureService();
-        captureService.capture((PartialCapture) paypal, 100);
-        captureService.capture((PartialCapture) inHouseCredit, 200);
-
-        RetryService retryService = new RetryService();
-        retryService.retry((Idempotent) paypal, false);
+        
     }
 }
